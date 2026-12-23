@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard - My Shop</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans min-h-screen">
+
+  <!-- Top Navigation Bar -->
+  <nav class="bg-white shadow-sm sticky top-0 z-10">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+      <h1 class="text-2xl font-bold text-indigo-600">My Shop Admin</h1>
+      <div class="flex items-center gap-4">
+        <a href="index.html" class="text-sm font-medium text-gray-600 hover:text-indigo-600">View Storefront</a>
+        <button onclick="logout()" class="bg-red-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-red-700">
+          Logout
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-6xl mx-auto px-4 py-8 space-y-8">
+
+    <!-- Add Product Form -->
+    <section class="bg-white rounded-xl shadow-sm border p-6">
+      <h2 class="text-lg font-bold mb-4">Add New Product</h2>
+      <form onsubmit="addProduct(event)" class="grid grid-cols-1 md:grid-cols-5 gap-4 items-end">
+        <div>
+          <label class="block text-xs font-medium text-gray-600 mb-1">Product Name</label>
+          <input id="p-name" type="text" required placeholder="Wireless Earbuds" class="w-full border rounded-lg px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-gray-600 mb-1">Price (₹)</label>
+          <input id="p-price" type="number" min="1" step="0.01" required placeholder="1499" class="w-full border rounded-lg px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-gray-600 mb-1">Stock</label>
+          <input id="p-stock" type="number" min="0" required placeholder="10" class="w-full border rounded-lg px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-gray-600 mb-1">Image URL (optional)</label>
+          <input id="p-image" type="url" placeholder="https://..." class="w-full border rounded-lg px-3 py-2 text-sm" />
+        </div>
+        <button type="submit" class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-indigo-700">
+          Add Product
+        </button>
+      </form>
+    </section>
+
+    <!-- Products Table -->
+    <section class="bg-white rounded-xl shadow-sm border overflow-hidden">
+      <div class="p-6 border-b">
+        <h2 class="text-lg font-bold">Manage Products</h2>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-left">
+          <thead class="bg-gray-50 text-gray-600 border-b">
+            <tr>
+              <th class="p-3">Product</th>
+              <th class="p-3">Price</th>
+              <th class="p-3">Stock</th>
+              <th class="p-3">Status</th>
+              <th class="p-3 text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="admin-products-body">
+            <tr>
+              <td colspan="5" class="p-4 text-gray-500">Loading products...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Orders Table -->
+    <section class="bg-white rounded-xl shadow-sm border overflow-hidden">
+      <div class="p-6 border-b">
+        <h2 class="text-lg font-bold">Customer Orders</h2>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-left">
+          <thead class="bg-gray-50 text-gray-600 border-b">
+            <tr>
+              <th class="p-3">Order ID</th>
+              <th class="p-3">Customer Phone</th>
+              <th class="p-3">Items</th>
+              <th class="p-3">Total</th>
+              <th class="p-3">Payment ID</th>
+              <th class="p-3">Status</th>
+            </tr>
+          </thead>
+          <tbody id="admin-orders-body">
+            <tr>
+              <td colspan="6" class="p-4 text-gray-500">Loading orders...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
